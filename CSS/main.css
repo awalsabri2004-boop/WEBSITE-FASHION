@@ -382,23 +382,33 @@ img { max-width: 100%; display: block; }
     }
 
     .deck {
-        max-width: 360px;
-        height: 320px;
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 0 auto;
     }
 
     .card {
-        width: 150px;
-        height: 225px;
-        transform-origin: 50% 140%;
+        position: relative;
+        width: 100%;
+        height: 220px;
+        transform: none !important;
+        transform-origin: center;
     }
 
-    .deck:hover .t1 { transform: rotate(-14deg); }
-    .deck:hover .t2 { transform: rotate(-5deg); }
-    .deck:hover .t3 { transform: rotate(5deg); }
-    .deck:hover .t4 { transform: rotate(14deg); }
+    .card-label {
+        opacity: 1;
+    }
 
+    .deck:hover .t1,
+    .deck:hover .t2,
+    .deck:hover .t3,
+    .deck:hover .t4,
     .deck:hover .card:hover {
-        transform: translateY(-18px) scale(1.04);
+        transform: none;
     }
 
     .features-strip {
@@ -468,13 +478,12 @@ img { max-width: 100%; display: block; }
     }
 
     .deck {
-        max-width: 320px;
-        height: 290px;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
     }
 
     .card {
-        width: 132px;
-        height: 200px;
+        height: 180px;
     }
 }
 
