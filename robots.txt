@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://awalsabri2004-boop.github.io/WEBSITE-FASHION/sitemap.xml

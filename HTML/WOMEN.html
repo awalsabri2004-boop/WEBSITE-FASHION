@@ -3,7 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Women's Collection — WEBFASHION</title>
+    <title>Women's Collection | WEBFASHION</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Shop the WEBFASHION women's collection — minimal, elegant pieces designed for modern Malaysian women. Sizes XS–XXL, from RM89.">
+    <meta name="theme-color" content="#111111">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="canonical" href="https://awalsabri2004-boop.github.io/WEBSITE-FASHION/HTML/WOMEN.html">
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WEBFASHION">
+    <meta property="og:title" content="Women's Collection | WEBFASHION">
+    <meta property="og:description" content="Shop the WEBFASHION women's collection — minimal, elegant pieces designed for modern Malaysian women. Sizes XS–XXL, from RM89.">
+    <meta property="og:url" content="https://awalsabri2004-boop.github.io/WEBSITE-FASHION/HTML/WOMEN.html">
+    <meta property="og:image" content="https://awalsabri2004-boop.github.io/WEBSITE-FASHION/IMAGE/WOMEN/WOMEN%20FASHION.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" as="image" href="../IMAGE/WOMEN/WOMEN FASHION NEW ARR.jpg">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,33 +32,50 @@
 </head>
 <body>
 
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <!-- Announcement Bar -->
     <div class="announcement-bar">
         <p>FREE SHIPPING ON ORDERS ABOVE RM150 &nbsp;|&nbsp; NEW WOMEN'S ARRIVALS &nbsp;|&nbsp; USE CODE <strong>FASHION10</strong> FOR 10% OFF</p>
     </div>
 
     <!-- Navigation -->
-    <header class="navbar">
+      <header class="navbar" id="siteHeader">
         <div class="nav-left">
-            <a href="../index.html#collection">MEN</a>
-            <a href="WOMEN.html" class="active-link">WOMEN</a>
-            <a href="../index.html#kids">KIDS</a>
+            <a href="../HTML/MENS.html">MEN</a>
+            <a href="../HTML/WOMEN.html" class="active-link" aria-current="page">WOMEN</a>
+            <a href="../HTML/KIDS.html">KIDS</a>
         </div>
 
-        <div class="nav-logo">
-            <a href="../index.html">WEBFASHION</a>
-        </div>
+        <a class="nav-logo" href="../index.html" aria-label="WEBFASHION home">WEBFASHION</a>
 
         <div class="nav-right">
-            <a href="NEW ARRIVAL.html">NEW ARRIVAL</a>
+            <a href="../HTML/NEW ARRIVAL.html">NEW ARRIVAL</a>
             <a href="../index.html#about">ABOUT</a>
+            <button class="icon-btn" type="button" aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
+            <button class="icon-btn" type="button" aria-label="Shopping bag"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button>
         </div>
+
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+            <span></span><span></span><span></span>
+        </button>
     </header>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Main menu">
+        <a href="../HTML/MENS.html">Men</a>
+        <a href="../HTML/WOMEN.html">Women</a>
+        <a href="../HTML/KIDS.html">Kids</a>
+        <a href="../HTML/NEW ARRIVAL.html">New Arrival</a>
+        <a href="../index.html#about">About</a>
+        <a href="../contact.html">Contact</a>
+        <p class="mobile-menu-note">Free shipping on orders above RM150.</p>
+    </nav>
+
+    <main id="main">
 
     <!-- Hero -->
     <section class="women-hero">
         <div class="women-hero-bg">
-            <img src="../IMAGE/WOMEN/WOMEN FASHION NEW ARR.jpg" alt="Women's collection hero">
+            <img src="../IMAGE/WOMEN/WOMEN FASHION NEW ARR.jpg" alt="Women's collection hero" fetchpriority="high">
         </div>
         <div class="women-hero-overlay"></div>
         <div class="women-hero-content">
@@ -86,7 +119,7 @@
 
         <div class="women-spotlight">
             <div class="women-main-img">
-                <img src="../IMAGE/WOMEN/WOMEN FASHION NEW ARR.jpg" alt="Women's new arrival outfit">
+                <img src="../IMAGE/WOMEN/WOMEN FASHION NEW ARR.jpg" alt="Women's new arrival outfit" loading="lazy" decoding="async">
                 <div class="women-img-tag">New Arrival</div>
             </div>
 
@@ -127,7 +160,7 @@
         <div class="shirt-grid">
             <article class="shirt-card">
                 <div class="shirt-card-img">
-                    <img src="../IMAGE/WOMEN/WOMEN FASHION NEW ARR.jpg" alt="Women's street style outfit">
+                    <img src="../IMAGE/WOMEN/WOMEN FASHION NEW ARR.jpg" alt="Women's street style outfit" loading="lazy" decoding="async">
                     <span class="shirt-badge">New</span>
                 </div>
                 <div class="shirt-card-body">
@@ -143,7 +176,7 @@
 
             <article class="shirt-card">
                 <div class="shirt-card-img">
-                    <img src="../IMAGE/WOMEN/WOMEN FASHION.jpg" alt="Women's classic outfit">
+                    <img src="../IMAGE/WOMEN/WOMEN FASHION.jpg" alt="Women's classic outfit" loading="lazy" decoding="async">
                     <span class="shirt-badge">Popular</span>
                 </div>
                 <div class="shirt-card-body">
@@ -159,7 +192,7 @@
 
             <article class="shirt-card">
                 <div class="shirt-card-img">
-                    <img src="../IMAGE/WOMEN/WOMEN FASHION NEW ARR.jpg" alt="Women's evening outfit">
+                    <img src="../IMAGE/WOMEN/WOMEN FASHION NEW ARR.jpg" alt="Women's evening outfit" loading="lazy" decoding="async">
                     <span class="shirt-badge">Limited</span>
                 </div>
                 <div class="shirt-card-body">
@@ -175,7 +208,7 @@
 
             <article class="shirt-card">
                 <div class="shirt-card-img">
-                    <img src="../IMAGE/WOMEN/WOMEN FASHION.jpg" alt="Women's casual outfit">
+                    <img src="../IMAGE/WOMEN/WOMEN FASHION.jpg" alt="Women's casual outfit" loading="lazy" decoding="async">
                     <span class="shirt-badge">New</span>
                 </div>
                 <div class="shirt-card-body">
@@ -219,7 +252,7 @@
     </section>
 
     <!-- Size guide / care -->
-    <section class="collection-section size-care-section">
+    <section class="collection-section size-care-section" id="size-guide">
         <div class="size-care-grid">
             <div class="info-panel">
                 <span class="section-label">Size Guide</span>
@@ -262,7 +295,9 @@
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
+        </main>
+
+        <footer class="footer">
         <div class="footer-top">
             <div class="footer-brand">
                 <div class="footer-logo">WEBFASHION</div>
@@ -270,30 +305,33 @@
             </div>
             <div class="footer-links">
                 <div class="footer-col">
-                    <h4>Shop</h4>
-                    <a href="../index.html#collection">Men</a>
-                    <a href="WOMEN.html">Women</a>
-                    <a href="NEW ARRIVAL.html">New Arrivals</a>
+                    <h3>Shop</h3>
+                    <a href="../HTML/MENS.html">Men</a>
+                    <a href="../HTML/WOMEN.html">Women</a>
+                    <a href="../HTML/KIDS.html">Kids</a>
+                    <a href="../HTML/NEW ARRIVAL.html">New Arrivals</a>
                 </div>
                 <div class="footer-col">
-                    <h4>Help</h4>
-                    <a href="#featured">Size Guide</a>
-                    <a href="#">Shipping Info</a>
-                    <a href="#">Returns</a>
+                    <h3>Help</h3>
+                    <a href="../HTML/MENS.html#size-guide">Size Guide</a>
+                    <a href="../index.html#features">Shipping</a>
+                    <a href="../index.html#features">Returns</a>
+                    <a href="../contact.html">Contact Us</a>
                 </div>
                 <div class="footer-col">
-                    <h4>Company</h4>
+                    <h3>Company</h3>
                     <a href="../index.html#about">About Us</a>
-                    <a href="#">Contact Us</a>
+                    <a href="../index.html#new-arrival">New Arrivals</a>
+                    <a href="../contact.html">Get in Touch</a>
                 </div>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 WebFashion Malaysia. All rights reserved.</p>
+            <p>&copy; 2026 WebFashion Malaysia. All rights reserved.</p>
             <div class="footer-socials">
-                <a href="#">Instagram</a>
-                <a href="#">TikTok</a>
-                <a href="#">Facebook</a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
             </div>
         </div>
     </footer>
