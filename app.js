@@ -49,7 +49,7 @@
         });
     }
 
-    /* ---------- Newsletter ---------- */
+    /* ---------- Newsletter (delivered to the shop inbox) ---------- */
     var form = document.querySelector('.newsletter-form');
 
     if (form) {
@@ -77,22 +77,46 @@
             button.textContent = 'Subscribing…';
             status.textContent = '';
 
-            window.setTimeout(function () {
-                button.textContent = 'Subscribed ✓';
-                button.classList.add('is-success');
-                status.textContent = 'Thanks! Your 10% code is on its way to ' + email.value + '.';
-                form.reset();
+            var shop = window.WEBFASHION;
 
-                window.setTimeout(function () {
-                    button.disabled = false;
+            if (!shop || !shop.send) {
+                status.innerHTML = 'Email us at <a href="mailto:' + 'awal.sabri2004@gmail.com' +
+                    '?subject=Newsletter%20signup">awal.sabri2004@gmail.com</a> to join.';
+                button.disabled = false;
+                button.textContent = original;
+                return;
+            }
+
+            shop.send({
+                _subject: 'Newsletter signup — WEBFASHION',
+                _template: 'table',
+                _captcha: 'false',
+                _replyto: email.value,
+                'Email': email.value,
+                'Source': window.location.href
+            }).then(function (ok) {
+                button.disabled = false;
+
+                if (ok) {
+                    button.textContent = 'Subscribed ✓';
+                    button.classList.add('is-success');
+                    status.innerHTML = 'Thanks! Use code <strong>' + shop.config.promoCode +
+                        '</strong> for ' + shop.config.promoPercent + '% off your first order.';
+                    form.reset();
+                    window.setTimeout(function () {
+                        button.textContent = original;
+                        button.classList.remove('is-success');
+                    }, 4000);
+                } else {
                     button.textContent = original;
-                    button.classList.remove('is-success');
-                }, 3500);
-            }, 600);
+                    status.innerHTML = 'Couldn’t send automatically. Email <a href="mailto:' + shop.config.email +
+                        '?subject=Newsletter%20signup">' + shop.config.email + '</a> to join.';
+                }
+            });
         });
     }
 
-    /* ---------- Contact page (opens the visitor's email app) ---------- */
+    /* ---------- Contact page (delivered to the shop inbox) ---------- */
     var contactForm = document.querySelector('.contact-page-form');
 
     if (contactForm) {
@@ -105,20 +129,52 @@
             }
 
             var data = new FormData(contactForm);
-            var address = 'hello@webfashion.my';
-            var subject = encodeURIComponent(data.get('subject') || 'Website enquiry');
-            var body = encodeURIComponent(
-                'Name: ' + data.get('name') + '\n' +
-                'Email: ' + data.get('email') + '\n\n' +
-                data.get('message')
-            );
             var status = contactForm.querySelector('.form-status');
+            var button = contactForm.querySelector('button[type="submit"]');
+            var original = button.textContent;
+            var shop = window.WEBFASHION;
+            var address = (shop && shop.config.email) || 'awal.sabri2004@gmail.com';
+            var body = 'Name: ' + data.get('name') + '\n' +
+                'Email: ' + data.get('email') + '\n\n' +
+                data.get('message');
+            var mailto = 'mailto:' + address +
+                '?subject=' + encodeURIComponent(data.get('subject') || 'Website enquiry') +
+                '&body=' + encodeURIComponent(body);
 
-            window.location.href = 'mailto:' + address + '?subject=' + subject + '&body=' + body;
-
-            if (status) {
-                status.textContent = 'Opening your email app… If nothing happens, write to ' + address + '.';
+            if (!shop || !shop.send) {
+                window.location.href = mailto;
+                if (status) status.textContent = 'Opening your email app… If nothing happens, write to ' + address + '.';
+                return;
             }
+
+            button.disabled = true;
+            button.textContent = 'Sending…';
+            if (status) status.textContent = '';
+
+            shop.send({
+                _subject: 'Website enquiry — WEBFASHION',
+                _template: 'table',
+                _captcha: 'false',
+                _replyto: String(data.get('email') || ''),
+                'Name': String(data.get('name') || ''),
+                'Email': String(data.get('email') || ''),
+                'Subject': String(data.get('subject') || 'Website enquiry'),
+                'Message': String(data.get('message') || ''),
+                'Page': window.location.href
+            }).then(function (ok) {
+                button.disabled = false;
+                button.textContent = original;
+
+                if (!status) return;
+
+                if (ok) {
+                    status.innerHTML = 'Message sent ✓ We’ll reply within one business day.';
+                    contactForm.reset();
+                } else {
+                    status.innerHTML = 'Couldn’t send automatically. <a href="' + mailto +
+                        '">Send it from your email app</a> or write to ' + address + '.';
+                }
+            });
         });
     }
 

@@ -23,6 +23,7 @@ A modern Malaysian fashion storefront for men, women and kids — built as a fas
 ├── index.html            # Homepage
 ├── contact.html          # Contact page
 ├── 404.html              # Not-found page
+├── site.js               # Shop: catalogue, cart, promo codes, checkout, search
 ├── app.js                # Navigation, newsletter, contact form, scroll reveal
 ├── favicon.svg
 ├── CSS/
@@ -55,8 +56,37 @@ Then open http://localhost:8080.
 
 - **Colours, type scale, spacing** — `CSS/main.css` (`:root`-free by design; look for the section comments).
 - **Header and footer** — the same markup is repeated on every page, so update them together.
-- **Newsletter and contact form** — `app.js` handles validation and feedback. Both are front-end only; connect them to your email provider or a form service when you're ready.
 - **Copy and prices** — search for `RM` in `HTML/` and `index.html`.
+- **Products** — `site.js` holds the catalogue at the top (`products` array). Each card in `HTML/*.html` is linked to it with `data-product="…"` and an `id="p-…"`. Keep the names, prices and sizes in sync.
+- **Shop settings** — the `CONFIG` block at the top of `site.js` controls the order inbox, WhatsApp number, free-shipping threshold, currency and promo code.
+
+## Shop, orders and forms
+
+The storefront is real, but payments are confirmed manually — no card details are collected on the site.
+
+- **Cart + checkout** — visitors add items with a size, change quantities, apply promo code `FASHION10` (10% off) and send an order request with their delivery details.
+- **Where orders go** — each order request is emailed to the address in `CONFIG.email`, including the reference, items, total and address. Reply to confirm payment (bank transfer / DuitNow / WhatsApp) and delivery.
+- **Search** — the header search icon (and the mobile menu) searches the catalogue live and links straight to the product.
+- **Newsletter + contact form** — both deliver to the same inbox through [FormSubmit](https://formsubmit.co).
+
+### One-time delivery setup
+
+FormSubmit needs to verify the inbox once:
+
+1. Open the live site and submit the newsletter form with any email address.
+2. Check `CONFIG.email` — click the activation link FormSubmit sends.
+3. Submit once more; the message should arrive.
+
+If delivery ever fails, the site falls back to a pre-filled `mailto:` link so the customer can still reach you.
+
+### Optional: order on WhatsApp
+
+Set `whatsapp: '60123456789'` in `site.js` (digits only, country code first). When it is set, checkout opens WhatsApp with the order pre-filled. Leave it empty to use email.
+
+### Card payments
+
+Card payment needs a payment provider account (Stripe, Billplz, ToyyibPay, etc.). The current flow is intentionally account-free: the customer sends the order, you confirm stock and payment, then ship. When you have a provider, its payment link can be added to the checkout confirmation.
+
 
 ## Deployment
 

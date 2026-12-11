@@ -49,8 +49,8 @@
         <div class="nav-right">
             <a href="HTML/NEW ARRIVAL.html">NEW ARRIVAL</a>
             <a href="index.html#about">ABOUT</a>
-            <button class="icon-btn" type="button" aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
-            <button class="icon-btn" type="button" aria-label="Shopping bag"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button>
+            <button class="icon-btn" type="button" aria-label="Search" data-search-open><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
+            <button class="icon-btn" type="button" aria-label="Shopping bag" data-cart-open><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="cart-count is-empty" data-cart-count aria-hidden="true">0</span></button>
         </div>
 
         <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -64,10 +64,11 @@
         <a href="HTML/NEW ARRIVAL.html">New Arrival</a>
         <a href="index.html#about">About</a>
         <a href="contact.html">Contact</a>
+        <button type="button" class="mobile-menu-action" data-search-open>Search</button>
+        <button type="button" class="mobile-menu-action" data-cart-open>Shopping Bag <span class="cart-count is-empty" data-cart-count aria-hidden="true">0</span></button>
         <p class="mobile-menu-note">Free shipping on orders above RM150.</p>
     </nav>
 
-    <!-- TODO: replace the email, phone and studio address below with your real business details. -->
     <main id="main">
         <section class="collection-section">
             <div class="collection-header">
@@ -84,11 +85,7 @@
                     <ul class="contact-list">
                         <li>
                             <span>Email</span>
-                            <a href="mailto:hello@webfashion.my">hello@webfashion.my</a>
-                        </li>
-                        <li>
-                            <span>WhatsApp</span>
-                            <a href="https://wa.me/60123456789" target="_blank" rel="noopener noreferrer">+60 12-345 6789</a>
+                            <a href="mailto:awal.sabri2004@gmail.com">awal.sabri2004@gmail.com</a>
                         </li>
                         <li>
                             <span>Studio</span>
@@ -101,7 +98,7 @@
                     </ul>
                 </div>
 
-                <form class="contact-page-form" action="mailto:hello@webfashion.my" method="post" enctype="text/plain">
+                <form class="contact-page-form" action="mailto:awal.sabri2004@gmail.com" method="post" enctype="text/plain">
                     <div class="field">
                         <label for="contact-name">Name</label>
                         <input id="contact-name" name="name" type="text" autocomplete="name" required>
@@ -164,6 +161,7 @@
         </div>
     </footer>
 
+    <script src="site.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

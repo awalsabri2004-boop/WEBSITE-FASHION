@@ -237,6 +237,7 @@
     background: #fff;
     border: 1px solid #e8e8e8;
     padding: 40px;
+    min-width: 0;
 }
 
 .info-panel h2 {
