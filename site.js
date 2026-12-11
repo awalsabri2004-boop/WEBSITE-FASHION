@@ -68,20 +68,27 @@ window.WEBFASHION_CONFIG = {
     /* ---------- Sending forms / orders ---------- */
     function send(payload) {
         var url = CONFIG.formEndpoint || ('https://formsubmit.co/ajax/' + CONFIG.email);
+        var controller = typeof AbortController === 'function' ? new AbortController() : null;
+        var timer = controller
+            ? window.setTimeout(function () { controller.abort(); }, 7000)
+            : null;
         return fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
         })
             .then(function (response) {
                 if (!response.ok) throw new Error('HTTP ' + response.status);
                 return response.json();
             })
             .then(function (data) {
+                if (timer) window.clearTimeout(timer);
                 if (data && (data.success === true || data.success === 'true')) return true;
                 throw new Error('Not accepted');
             })
             .catch(function () {
+                if (timer) window.clearTimeout(timer);
                 return false;
             });
     }
