@@ -1836,6 +1836,41 @@ body.search-open {
     text-decoration: underline;
 }
 
+.cart-checkout-form .form-status .cart-mailto {
+    display: inline-block;
+    margin: 10px 0 4px;
+    padding: 11px 18px;
+    background: #111;
+    color: #fff;
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.cart-checkout-form .form-status .cart-mailto:hover,
+.cart-checkout-form .form-status .cart-mailto:focus-visible {
+    background: #333;
+}
+
+.cart-checkout-form .form-status .cart-wa {
+    background: #fff;
+    color: #111;
+    border: 1px solid #111;
+}
+
+.cart-checkout-form .form-status .cart-wa:hover,
+.cart-checkout-form .form-status .cart-wa:focus-visible {
+    background: #f1f1f1;
+}
+
+.cart-mailto-note {
+    display: block;
+    margin-top: 4px;
+    color: #777;
+    font-size: .8rem;
+}
+
 .cart-success {
     flex: 1;
     overflow-y: auto;

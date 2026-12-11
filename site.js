@@ -93,6 +93,12 @@ window.WEBFASHION_CONFIG = {
             });
     }
 
+    function whatsappLink(text) {
+        var number = String(CONFIG.whatsapp || '').replace(/\D/g, '');
+        if (!number) return '';
+        return 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
+    }
+
     function promoValue() {
         var raw = '';
         try {
@@ -623,15 +629,29 @@ window.WEBFASHION_CONFIG = {
                 return;
             }
 
-            var message = 'We couldn’t send automatically. ';
+            var message = 'Your order ' + ref + ' is ready. Automatic sending didn’t work — ';
+            var mailBody =
+                'NEW ORDER — WEBFASHION\n' +
+                'Reference: ' + ref + '\n\n' +
+                lines + '\n\n' +
+                'Subtotal: ' + money(cartSubtotal()) + '\n' +
+                (promo ? 'Discount (' + promo + '): -' + money(cartDiscount()) + '\n' : '') +
+                'Total: ' + total + '\n\n' +
+                'Name: ' + data.get('name') + '\n' +
+                'Phone / WhatsApp: ' + data.get('phone') + '\n' +
+                'Email: ' + data.get('email') + '\n' +
+                'Delivery address: ' + data.get('address') + '\n' +
+                'Notes: ' + (data.get('notes') || '—') + '\n\n' +
+                'Page: ' + window.location.href;
             var mail = 'mailto:' + CONFIG.email +
                 '?subject=' + encodeURIComponent('New order ' + ref + ' — WEBFASHION') +
-                '&body=' + encodeURIComponent(orderText() + '\n\nName: ' + data.get('name') +
-                    '\nPhone: ' + data.get('phone') +
-                    '\nEmail: ' + data.get('email') +
-                    '\nAddress: ' + data.get('address'));
+                '&body=' + encodeURIComponent(mailBody);
+            var wa = whatsappLink(mailBody);
             cartElements.checkoutStatus.innerHTML =
-                message + '<a href="' + mail + '">Send this order by email</a> instead.';
+                message +
+                '<a class="cart-mailto" href="' + mail + '">Email this order</a>' +
+                (wa ? ' <a class="cart-mailto cart-wa" href="' + wa + '" target="_blank" rel="noopener">Send on WhatsApp</a>' : '') +
+                ' <span class="cart-mailto-note">Opens your email app. Your bag stays saved.</span>';
         });
     }
 

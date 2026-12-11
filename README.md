@@ -81,7 +81,7 @@ If delivery ever fails, the site falls back to a pre-filled `mailto:` link so th
 
 ### Optional: order on WhatsApp
 
-Set `whatsapp: '60123456789'` in `site.js` (digits only, country code first). When it is set, checkout opens WhatsApp with the order pre-filled. Leave it empty to use email.
+Set `whatsapp: '60123456789'` in `site.js` (digits only, country code first). When it is set, the checkout fallback adds a **Send on WhatsApp** button with the order pre-filled. Leave it empty to use email only.
 
 ### Card payments
 
